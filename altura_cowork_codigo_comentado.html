@@ -1,0 +1,366 @@
+<!-- Indica al navegador que usamos HTML5. -->
+<!DOCTYPE html>
+<!-- lang="es": idioma principal. scroll-smooth: desplazamiento suave al pulsar enlaces internos. -->
+<html lang="es" class="scroll-smooth">
+<!-- HEAD: configuración, metadatos, fuente y Tailwind. No contiene contenido visible de la página. -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Altura Cowork</title>
+  <meta name="description" content="Espacios de coworking en Medellín.">
+
+  <!-- Fuente -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind -->
+  <!-- Carga Tailwind CSS v3 desde CDN. Las clases utilitarias se interpretan gracias a este script. -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- CONFIGURACIÓN DE TAILWIND: personalizamos el tema. Esto es configuración de Tailwind, no lógica de la página. -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            fondo: "#0F1720",
+            tarjeta: "#1A2535",
+            pie: "#131D2A",
+            acento: "#FFB347",
+            texto: "#FFFFFF",
+            secundario: "#94A3B8",
+            error: "#FF6B6B"
+          },
+          fontFamily: {
+            sans: ["Poppins", "sans-serif"]
+          },
+          borderRadius: {
+            tarjeta: "20px",
+            boton: "999px"
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Único CSS adicional: foco y validación del correo -->
+  <!-- CSS PROPIO: reglas que no resulta cómodo expresar solo con clases Tailwind. -->
+  <style>
+    :focus-visible {
+      outline: 2px solid #FFB347;
+      outline-offset: 3px;
+    }
+
+    input:invalid:not(:placeholder-shown) {
+      border-color: #FF6B6B;
+    }
+
+    .email-error {
+      display: none;
+      color: #FF6B6B;
+      font-size: 0.75rem;
+      margin-top: 0.25rem;
+    }
+
+    input:invalid:not(:placeholder-shown) + .email-error {
+      display: block;
+    }
+
+    .hero-background {
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(255,179,71,0.25), transparent 60%),
+        repeating-linear-gradient(135deg, rgba(255,255,255,0.04) 0 1px, transparent 1px 28px);
+    }
+  </style>
+</head>
+
+<!-- BODY: todo lo que el usuario ve. bg-fondo, font-sans y text-texto son utilidades Tailwind basadas en nuestros tokens. -->
+<!--
+  GUÍA RÁPIDA PARA LEER class="...":
+  bg- = color de fondo; text- = color/tamaño/alineación de texto;
+  p- = padding; m-/mt- = margin; w-/max-w- = ancho;
+  flex/grid = sistema de distribución; gap- = separación entre hijos;
+  rounded- = bordes redondeados; border = borde;
+  hover: = al pasar el mouse; md: = desde 768px;
+  min-h-11 = altura mínima de 44px.
+-->
+<body class="bg-fondo font-sans text-texto">
+
+  <!-- ENCABEZADO -->
+  <!-- HEADER: cabecera global. sticky top-0 la mantiene arriba al hacer scroll; z-10 la coloca por encima del contenido. -->
+  <header id="home" class="sticky top-0 z-10 bg-fondo">
+    <div class="mx-auto flex max-w-6xl items-center justify-between p-4">
+      <a href="#home" class="text-xl font-bold">
+        Altura <span class="text-sm text-acento">Cowork</span>
+      </a>
+
+      <!-- MENÚ MÓVIL: details/summary es una interacción HTML nativa; no requiere JavaScript. md:hidden lo oculta en escritorio. -->
+      <!-- Menú móvil sin JavaScript -->
+      <details class="md:hidden">
+        <summary class="cursor-pointer rounded-boton border border-acento px-4 py-2">
+          Menú
+        </summary>
+        <nav aria-label="Menú principal" class="absolute left-0 w-full bg-fondo p-4">
+          <ul class="flex flex-col gap-3">
+            <li><a href="#home">Inicio</a></li>
+            <li><a href="#about">Nosotros</a></li>
+            <li><a href="#spaces">Espacios</a></li>
+            <li><a href="#faq">Preguntas</a></li>
+            <li><a href="#testimonials">Opiniones</a></li>
+            <li><a href="#pricing">Precios</a></li>
+          </ul>
+        </nav>
+      </details>
+
+      <nav aria-label="Menú principal" class="hidden md:block">
+        <ul class="flex gap-5">
+          <li><a class="hover:text-acento" href="#home">Inicio</a></li>
+          <li><a class="hover:text-acento" href="#about">Nosotros</a></li>
+          <li><a class="hover:text-acento" href="#spaces">Espacios</a></li>
+          <li><a class="hover:text-acento" href="#faq">Preguntas</a></li>
+          <li><a class="hover:text-acento" href="#testimonials">Opiniones</a></li>
+          <li><a class="hover:text-acento" href="#pricing">Precios</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN: contenido principal único de la página. -->
+  <main>
+
+    <!-- HERO: primera sección. max-w limita el texto; text-center centra; md:text-6xl aumenta el título en pantallas medianas. -->
+    <!-- PORTADA -->
+    <section class="hero-background py-24 text-center">
+      <div class="mx-auto max-w-3xl px-4">
+        <h1 class="text-4xl font-bold leading-tight md:text-6xl">
+          <span class="text-acento">Espacios que impulsan</span>
+          tu forma de trabajar
+        </h1>
+        <p class="mx-auto mt-5 max-w-xl text-secundario">
+          Escritorios, oficinas y salas listas para que tu equipo se concentre,
+          se reúna y crezca sin preocuparse por nada más.
+        </p>
+
+        <form action="#home" class="mx-auto mt-8 flex max-w-lg flex-col gap-3 sm:flex-row">
+          <div class="flex-1">
+            <label for="email-hero" class="sr-only">Correo electrónico</label>
+            <input id="email-hero" name="email" type="email" required
+              autocomplete="email" placeholder="tucorreo@ejemplo.com"
+              class="min-h-11 w-full rounded-boton border border-white/20 bg-tarjeta px-5">
+            <p class="email-error">Escribe un correo válido.</p>
+          </div>
+          <button type="submit"
+            class="min-h-11 rounded-boton bg-acento px-6 font-semibold text-fondo hover:brightness-110">
+            Reservar visita
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- NOSOTROS: grid crea columnas; md:grid-cols-2 activa dos columnas desde 768px. En móvil queda una columna. -->
+    <!-- NOSOTROS -->
+    <section id="about" class="scroll-mt-24 py-16">
+      <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 md:grid-cols-2">
+        <div>
+          <p class="font-semibold text-acento">Nosotros</p>
+          <h2 class="mt-2 text-3xl font-semibold">Un lugar pensado para concentrarte y conectar</h2>
+          <p class="mt-4 text-secundario">
+            Tenemos tres sedes en El Poblado, Laureles y Envigado con internet
+            de fibra, café de origen y comunidad. Llegas con tu portátil y
+            nosotros nos encargamos del resto.
+          </p>
+          <a href="#spaces" class="mt-6 inline-block rounded-boton bg-acento px-6 py-3 font-semibold text-fondo">
+            Ver espacios →
+          </a>
+        </div>
+
+        <img
+          src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80"
+          alt="Personas trabajando en un espacio de coworking"
+          width="900" height="600" loading="lazy"
+          class="w-full rounded-tarjeta object-cover">
+      </div>
+    </section>
+
+    <!-- ESPACIOS: lista semántica de servicios. Cada li representa una opción de espacio. -->
+    <!-- ESPACIOS -->
+    <section id="spaces" class="scroll-mt-24 py-16">
+      <div class="mx-auto grid max-w-6xl gap-10 px-4 md:grid-cols-2">
+        <div>
+          <p class="font-semibold text-acento">Espacios</p>
+          <h2 class="mt-2 text-3xl font-semibold">Planes para cada etapa de tu equipo</h2>
+          <p class="mt-4 text-secundario">
+            Freelancers, startups y equipos remotos ya trabajan con nosotros todos los días.
+          </p>
+        </div>
+
+        <ul class="flex flex-col gap-4">
+          <li class="rounded-tarjeta bg-tarjeta p-5">
+            <h3 class="font-semibold">Escritorio flexible</h3>
+            <p class="mt-2 text-secundario">Elige cualquier puesto libre y trabaja el día que quieras.</p>
+          </li>
+          <li class="rounded-tarjeta bg-tarjeta p-5">
+            <h3 class="font-semibold">Oficina privada</h3>
+            <p class="mt-2 text-secundario">Un espacio cerrado para tu equipo, con llave y mobiliario incluido.</p>
+          </li>
+          <li class="rounded-tarjeta bg-tarjeta p-5">
+            <h3 class="font-semibold">Salas de reunión</h3>
+            <p class="mt-2 text-secundario">Resérvalas por horas, con pantalla y videollamada listas.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FAQ + BOLETÍN: details/summary crea acordeones nativos; el formulario usa validación HTML del navegador. -->
+    <!-- PREGUNTAS Y BOLETÍN -->
+    <section id="faq" class="scroll-mt-24 py-16">
+      <div class="mx-auto grid max-w-6xl gap-12 px-4 md:grid-cols-2">
+        <div>
+          <h2 class="text-3xl font-semibold">Preguntas frecuentes</h2>
+
+          <details class="border-b border-white/20 py-4">
+            <summary class="cursor-pointer font-semibold">¿Puedo visitar antes de pagar?</summary>
+            <p class="mt-2 text-secundario">Sí. Reserva una visita gratis y trabaja un día completo con nosotros.</p>
+          </details>
+
+          <details class="border-b border-white/20 py-4">
+            <summary class="cursor-pointer font-semibold">¿Qué incluye la membresía?</summary>
+            <p class="mt-2 text-secundario">Internet, café, impresión básica, lockers y acceso a eventos de la comunidad.</p>
+          </details>
+
+          <details class="border-b border-white/20 py-4">
+            <summary class="cursor-pointer font-semibold">¿Puedo cambiar de plan?</summary>
+            <p class="mt-2 text-secundario">Claro. Puedes subir o bajar de plan cada mes sin penalidad.</p>
+          </details>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-semibold">¿Quieres conocer Altura?</h2>
+          <p class="mt-2 text-secundario">
+            Suscríbete a nuestro boletín y recibe eventos, promociones y novedades de la comunidad.
+          </p>
+
+          <form action="#faq" class="mt-5 flex flex-col gap-3 sm:flex-row">
+            <div class="flex-1">
+              <label for="email-news" class="sr-only">Correo electrónico</label>
+              <input id="email-news" name="email" type="email" required
+                autocomplete="email" placeholder="tucorreo@ejemplo.com"
+                class="min-h-11 w-full rounded-boton border border-white/20 bg-tarjeta px-5">
+              <p class="email-error">Escribe un correo válido.</p>
+            </div>
+            <button type="submit"
+              class="min-h-11 rounded-boton bg-acento px-6 font-semibold text-fondo">
+              Suscribirme
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPINIONES: flex + overflow-x-auto permite deslizar en móvil; md:grid cambia a tres columnas en escritorio. -->
+    <!-- OPINIONES -->
+    <section id="testimonials" class="scroll-mt-24 py-16">
+      <div class="mx-auto max-w-6xl px-4">
+        <p class="font-semibold text-acento">Opiniones</p>
+        <h2 class="mt-2 text-3xl font-semibold">Lo que dice nuestra comunidad</h2>
+
+        <!-- En móvil se desliza horizontalmente; en escritorio aparecen 3 columnas -->
+        <div class="mt-8 flex snap-x gap-4 overflow-x-auto pb-4 md:grid md:grid-cols-3">
+          <article id="testimonial-1" class="min-w-[85%] snap-center rounded-tarjeta bg-acento p-5 text-fondo md:min-w-0">
+            <h3 class="font-semibold">Laura Mejía</h3>
+            <p class="text-sm">Diseñadora freelance</p>
+            <blockquote class="mt-4">“Desde que trabajo en Altura soy el doble de productiva. Y el café es buenísimo.”</blockquote>
+          </article>
+
+          <article id="testimonial-2" class="min-w-[85%] snap-center rounded-tarjeta bg-tarjeta p-5 md:min-w-0">
+            <h3 class="font-semibold">Andrés Cardona</h3>
+            <p class="text-sm text-secundario">CEO de una startup</p>
+            <blockquote class="mt-4 text-secundario">“Pasamos de tres a doce personas sin cambiar de oficina. Crecieron con nosotros.”</blockquote>
+          </article>
+
+          <article id="testimonial-3" class="min-w-[85%] snap-center rounded-tarjeta bg-tarjeta p-5 md:min-w-0">
+            <h3 class="font-semibold">Sofía Rendón</h3>
+            <p class="text-sm text-secundario">Desarrolladora remota</p>
+            <blockquote class="mt-4 text-secundario">“Encontré una comunidad increíble. Ya no trabajo sola desde la casa.”</blockquote>
+          </article>
+        </div>
+
+        <nav aria-label="Indicadores de opiniones" class="mt-3 md:hidden">
+          <ul class="flex justify-center gap-4">
+            <li><a href="#testimonial-1" aria-label="Ver opinión 1" class="rounded-full bg-tarjeta px-4 py-3">1</a></li>
+            <li><a href="#testimonial-2" aria-label="Ver opinión 2" class="rounded-full bg-tarjeta px-4 py-3">2</a></li>
+            <li><a href="#testimonial-3" aria-label="Ver opinión 3" class="rounded-full bg-tarjeta px-4 py-3">3</a></li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+
+    <!-- PRECIOS: bloque adicional del simulacro. Grid organiza tres tarjetas en escritorio. -->
+    <!-- PRECIOS: PUNTO PLUS -->
+    <section id="pricing" class="scroll-mt-24 py-16">
+      <div class="mx-auto max-w-6xl px-4">
+        <div class="text-center">
+          <p class="font-semibold text-acento">Precios</p>
+          <h2 class="mt-2 text-3xl font-semibold">Elige el plan que se ajusta a ti</h2>
+        </div>
+
+        <div class="mt-10 grid gap-5 md:grid-cols-3">
+          <article class="rounded-tarjeta bg-tarjeta p-6">
+            <h3 class="font-semibold">Flexible</h3>
+            <p class="mt-3 text-3xl font-bold">$350.000</p>
+            <p class="text-sm text-secundario">COP / mes</p>
+            <ul class="mt-5 space-y-2 text-sm text-secundario">
+              <li>10 días al mes</li>
+              <li>Internet y café incluidos</li>
+              <li>Acceso a las 3 sedes</li>
+            </ul>
+            <a href="#faq" class="mt-6 block rounded-boton border border-acento py-3 text-center text-acento">Quiero este plan</a>
+          </article>
+
+          <article class="rounded-tarjeta bg-acento p-6 text-fondo">
+            <h3 class="font-semibold">Equipo - Más elegido</h3>
+            <p class="mt-3 text-3xl font-bold">$1.200.000</p>
+            <p class="text-sm">COP / mes</p>
+            <ul class="mt-5 space-y-2 text-sm">
+              <li>Oficina privada para 4 personas</li>
+              <li>10 horas de sala de reunión</li>
+              <li>Dirección comercial</li>
+            </ul>
+            <a href="#faq" class="mt-6 block rounded-boton bg-fondo py-3 text-center text-white">Quiero este plan</a>
+          </article>
+
+          <article class="rounded-tarjeta bg-tarjeta p-6">
+            <h3 class="font-semibold">Empresa</h3>
+            <p class="mt-3 text-3xl font-bold">$2.500.000</p>
+            <p class="text-sm text-secundario">COP / mes</p>
+            <ul class="mt-5 space-y-2 text-sm text-secundario">
+              <li>Piso privado para 10 personas</li>
+              <li>Salas de reunión ilimitadas</li>
+              <li>Soporte prioritario</li>
+            </ul>
+            <a href="#faq" class="mt-6 block rounded-boton border border-acento py-3 text-center text-acento">Quiero este plan</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER: información y enlaces secundarios al final del documento. -->
+  <!-- PIE DE PÁGINA -->
+  <footer class="bg-pie py-6 text-sm text-secundario">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 md:flex-row">
+      <p>© 2026 Altura Cowork. Todos los derechos reservados.</p>
+      <nav aria-label="Enlaces del pie de página">
+        <ul class="flex flex-wrap justify-center gap-4">
+          <li><a href="#about">Nosotros</a></li>
+          <li><a href="#spaces">Espacios</a></li>
+          <li><a href="#testimonials">Opiniones</a></li>
+          <li><a href="#home">Volver arriba ↑</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+</body>
+</html>
